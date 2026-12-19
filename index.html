@@ -965,6 +965,20 @@ a {
   color: var(--dark-accent);
 }
 
+.paket-harga-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.paket-harga-lama {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark-text-soft);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
 .paket-delivery {
   font-size: 13px;
   color: var(--dark-text-soft);
@@ -1039,18 +1053,88 @@ a {
   text-align: right;
 }
 
+.quality-tier-list li {
+  align-items: center;
+  font-size: 14px;
+  padding-bottom: 10px;
+}
+
+.quality-tier-list li .qt-label {
+  color: var(--dark-text);
+  white-space: normal;
+}
+
+.qt-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.qt-yes {
+  background: rgba(111,207,151,0.18);
+  color: #6FCF97;
+  border: 1px solid rgba(111,207,151,0.55);
+}
+
+.qt-no {
+  background: rgba(225,75,75,0.14);
+  color: #F08A8A;
+  border: 1px solid rgba(225,75,75,0.4);
+}
+
+.qt-revisi {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.qt-pill {
+  background: rgba(236,180,77,0.14);
+  border: 1px solid rgba(236,180,77,0.45);
+  color: var(--dark-accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 11px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
 .paket-karya-section {
   border-top: 1px solid var(--dark-border);
   padding-top: 28px;
 }
 
 .paket-karya-title {
-  font-size: 13px;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  background: var(--dark-accent);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--dark-text-soft);
-  margin-bottom: 14px;
+  letter-spacing: 1px;
+  padding: 8px 20px;
+  border-radius: 99px;
+  box-shadow: 0 0 0 5px rgba(236,180,77,0.15);
+  margin-bottom: 18px;
+}
+
+.modal-section h4.sample-pill {
+  display: inline-flex;
+  background: var(--navy);
+  color: var(--bg-main);
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  margin-bottom: 12px;
 }
 
 .paket-karya-grid {
@@ -1241,10 +1325,15 @@ a {
 .item-card-v2 .ic-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg,
-    rgba(0,0,0,0.78) 0%,
-    rgba(0,0,0,0.38) 32%,
-    rgba(0,0,0,0) 62%);
+  background:
+    linear-gradient(180deg,
+      rgba(0,0,0,0.78) 0%,
+      rgba(0,0,0,0.38) 32%,
+      rgba(0,0,0,0) 62%),
+    linear-gradient(0deg,
+      rgba(0,0,0,0.75) 0%,
+      rgba(0,0,0,0.35) 26%,
+      rgba(0,0,0,0) 50%);
   z-index: 2;
   pointer-events: none;
 }
@@ -1264,11 +1353,26 @@ a {
   text-shadow: 0 2px 10px rgba(0,0,0,0.4);
 }
 
-.item-card-v2 .ic-dots {
+.item-card-v2 .ic-bottom {
   position: absolute;
-  bottom: 14px;
+  bottom: 16px;
   left: 22px;
   z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.item-card-v2 .ic-price {
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 700;
+  color: var(--dark-accent);
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.item-card-v2 .ic-dots {
   display: flex;
   gap: 6px;
 }
@@ -1289,11 +1393,24 @@ a {
 .item-card-v2 .ic-cta {
   position: absolute;
   bottom: 14px;
-  right: 18px;
+  right: 16px;
   z-index: 3;
   font-size: 12px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.75);
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.item-card-v2:hover .ic-cta {
+  background: var(--dark-accent);
+  border-color: var(--dark-accent);
+  color: var(--navy);
 }
 
 .modal-overlay {
@@ -1489,6 +1606,354 @@ body.modal-locked {
   color: var(--dark-text);
 }
 
+
+/* ===== TOMBOL MENGAMBANG "PESAN DISINI" (selalu tampil, kanan bawah) ===== */
+.fab {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.fab-main {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: var(--dark-accent);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 4px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  position: relative;
+  animation: fabFloat 3s ease-in-out infinite;
+  transition: scale 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fab-main::before,
+.fab-main::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--dark-accent);
+  opacity: 0;
+  pointer-events: none;
+  animation: fabRipple 2.4s ease-out infinite;
+}
+
+.fab-main::after { animation-delay: 1.2s; }
+
+@keyframes fabFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes fabRipple {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes fabWiggle {
+  0%, 82%, 100% { transform: rotate(0); }
+  86% { transform: rotate(-14deg); }
+  90% { transform: rotate(12deg); }
+  94% { transform: rotate(-8deg); }
+  98% { transform: rotate(5deg); }
+}
+
+.fab-icon {
+  display: flex;
+  animation: fabWiggle 4s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+
+.fab-main .fab-label {
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  font-size: 9px;
+}
+
+.fab-main:hover { scale: 1.08; }
+
+.fab.open .fab-main { animation: none; }
+.fab.open .fab-main::before,
+.fab.open .fab-main::after { animation: none; opacity: 0; }
+
+.fab-main:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.fab-main .fab-label,
+.fab-main .fab-icon,
+.fab-main .fab-close {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fab-main .fab-close {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.fab.open .fab-main .fab-label,
+.fab.open .fab-main .fab-icon { opacity: 0; transform: scale(0.6); }
+.fab.open .fab-main .fab-close { opacity: 1; transform: rotate(0) scale(1); }
+
+.fab-options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.fab.open .fab-options { pointer-events: auto; }
+
+.fab-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.85);
+  transform-origin: bottom right;
+  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fab.open .fab-option { opacity: 1; transform: none; }
+.fab.open .fab-option:nth-child(4) { transition-delay: 0.02s; }
+.fab.open .fab-option:nth-child(3) { transition-delay: 0.06s; }
+.fab.open .fab-option:nth-child(2) { transition-delay: 0.10s; }
+.fab.open .fab-option:nth-child(1) { transition-delay: 0.14s; }
+
+.fab-option-label {
+  background: var(--navy);
+  color: var(--bg-main);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 99px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  white-space: nowrap;
+}
+
+.fab-option-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+  transition: transform 0.15s ease;
+}
+
+.fab-option:hover .fab-option-icon { transform: scale(1.1); }
+
+.fab-option:focus-visible .fab-option-icon {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.fab-wa .fab-option-icon { background: #25D366; }
+.fab-ig .fab-option-icon { background: linear-gradient(45deg, #F9A03F 0%, #E1306C 50%, #7B3FE4 100%); }
+.fab-dc .fab-option-icon { background: #5865F2; }
+.fab-tg .fab-option-icon { background: #229ED9; }
+
+@media (max-width: 560px) {
+  .fab-main { width: 60px; height: 60px; }
+  .fab-main .fab-label { font-size: 8.5px; }
+  .fab-option-icon { width: 48px; height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab-option, .fab-main, .fab-main .fab-label, .fab-main .fab-close { transition: none !important; }
+  .fab-main, .fab-main::before, .fab-main::after, .fab-icon { animation: none !important; }
+}
+
+
+/* ===== PROMO (aktif lewat data promo di paket Basic) ===== */
+.paket-harga-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.paket-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--dark-accent);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.paket-countdown {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(236,180,77,0.08);
+  border: 1px solid rgba(236,180,77,0.3);
+  border-radius: 12px;
+  padding: 10px 14px;
+  width: fit-content;
+  margin-top: 10px;
+}
+
+.pc-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dark-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pc-timer { display: flex; gap: 10px; }
+.pc-unit { display: flex; flex-direction: column; align-items: center; min-width: 34px; }
+.pc-num { font-family: var(--font-display); font-size: 20px; color: var(--dark-text); line-height: 1; }
+.pc-unit-label { font-size: 9px; color: var(--dark-text-soft); text-transform: uppercase; margin-top: 2px; }
+.paket-countdown.pc-ended .pc-label::after { content: " — berakhir"; }
+
+.btn-promo-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #E14B4B;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 99px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.promo-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13,13,32,0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1100;
+}
+
+.promo-popup-overlay.open { display: flex; animation: promoFadeIn 0.25s ease; }
+
+@keyframes promoFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes promoPopIn {
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.promo-popup-box {
+  background: var(--navy);
+  border: 1.5px solid var(--dark-accent);
+  border-radius: 22px;
+  padding: 40px 32px 32px;
+  max-width: 420px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  text-align: center;
+  animation: promoPopIn 0.3s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+
+.promo-popup-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(247,243,233,0.08);
+  border: 1px solid rgba(247,243,233,0.15);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--dark-text);
+}
+
+.promo-popup-close:hover { background: rgba(247,243,233,0.18); }
+
+.promo-popup-ribbon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--dark-accent);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin: 0 auto 16px;
+  box-shadow: 0 0 0 6px rgba(236,180,77,0.15);
+}
+
+.promo-popup-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--dark-accent);
+  margin-bottom: 6px;
+}
+
+.promo-popup-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--dark-text);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.promo-popup-desc { font-size: 14px; color: var(--dark-text-soft); line-height: 1.6; margin-bottom: 20px; }
+.promo-popup-harga-baru { color: var(--dark-accent); font-size: 16px; }
+.promo-popup-harga-lama { text-decoration: line-through; opacity: 0.55; margin-left: 4px; }
+
+.promo-popup-countdown { display: flex; justify-content: center; margin-bottom: 22px; }
+.promo-popup-countdown .pc-timer { gap: 14px; }
+
+.promo-popup-countdown .pc-unit {
+  min-width: 44px;
+  background: rgba(236,180,77,0.08);
+  border: 1px solid rgba(236,180,77,0.3);
+  border-radius: 10px;
+  padding: 8px 4px;
+}
+
+.promo-popup-countdown .pc-num { font-size: 24px; }
+
+.promo-popup-cta {
+  display: inline-flex;
+  width: 100%;
+  justify-content: center;
+  background: var(--dark-accent);
+  color: var(--navy);
+}
+
 </style>
 </head>
 <body>
@@ -1670,6 +2135,28 @@ body.modal-locked {
 
 </main>
 
+<!-- ===== POPUP PROMO (muncul otomatis hanya kalau promo aktif di PAKET_DATA) ===== -->
+<div class="promo-popup-overlay" id="promo-popup-overlay">
+  <div class="promo-popup-box" role="dialog" aria-modal="true" aria-labelledby="promo-popup-title">
+    <button class="promo-popup-close" id="promo-popup-close" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="promo-popup-ribbon" id="promo-popup-ribbon"></div>
+    <p class="promo-popup-eyebrow" id="promo-popup-eyebrow"></p>
+    <h3 class="promo-popup-title" id="promo-popup-title"></h3>
+    <p class="promo-popup-desc" id="promo-popup-desc"></p>
+    <div class="promo-popup-countdown" id="promo-popup-countdown">
+      <div class="pc-timer">
+        <div class="pc-unit"><span class="pc-num" data-unit="d">00</span><span class="pc-unit-label" data-i18n-id="Hari" data-i18n-en="Days">Hari</span></div>
+        <div class="pc-unit"><span class="pc-num" data-unit="h">00</span><span class="pc-unit-label" data-i18n-id="Jam" data-i18n-en="Hrs">Jam</span></div>
+        <div class="pc-unit"><span class="pc-num" data-unit="m">00</span><span class="pc-unit-label" data-i18n-id="Menit" data-i18n-en="Min">Menit</span></div>
+        <div class="pc-unit"><span class="pc-num" data-unit="s">00</span><span class="pc-unit-label" data-i18n-id="Detik" data-i18n-en="Sec">Detik</span></div>
+      </div>
+    </div>
+    <a href="#paket-utama" class="btn-cta promo-popup-cta" id="promo-popup-cta"></a>
+  </div>
+</div>
+
 <!-- ===== MODAL DETAIL PRODUK (dipakai bersama semua level: paket, item, add-on) ===== -->
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -1697,7 +2184,7 @@ body.modal-locked {
     </div>
 
     <div class="modal-section">
-      <h4 data-i18n-id="Contoh karya" data-i18n-en="Example work">Example work</h4>
+      <h4 class="sample-pill" data-i18n-id="Sample Quality" data-i18n-en="Sample Quality">Sample Quality</h4>
       <div class="modal-karya-grid" id="modal-karya-grid"></div>
     </div>
 
@@ -1718,6 +2205,33 @@ body.modal-locked {
     <p data-i18n-id="&copy; 2026 Next Level Streamer. Semua karya dibuat dengan dedikasi." data-i18n-en="&copy; 2026 Next Level Streamer. Every piece made with dedication.">&copy; 2026 Next Level Streamer. Every piece made with dedication.</p>
   </div>
 </footer>
+
+<!-- ===== TOMBOL MENGAMBANG: Pesan disini (WA / Instagram / Discord / Telegram) ===== -->
+<div class="fab" id="fab">
+  <div class="fab-options" id="fab-options">
+    <a class="fab-option fab-wa" href="https://wa.me/6288228016458" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <span class="fab-option-label">WhatsApp</span>
+      <span class="fab-option-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+    </a>
+    <a class="fab-option fab-ig" href="https://www.instagram.com/seorangabi/" target="_blank" rel="noopener" aria-label="Instagram">
+      <span class="fab-option-label">Instagram</span>
+      <span class="fab-option-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+    </a>
+    <a class="fab-option fab-dc" href="https://discord.com/users/540163649709277245" target="_blank" rel="noopener" aria-label="Discord">
+      <span class="fab-option-label">Discord</span>
+      <span class="fab-option-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.3.6a13.9 13.9 0 0 1 4.2 1.6 15.9 15.9 0 0 0-13.6 0A13.9 13.9 0 0 1 10 3.6L9.6 3a19.8 19.8 0 0 0-4.9 1.4C1.9 8.3 1.2 12 1.6 15.6a19.9 19.9 0 0 0 5.9 3l1-1.6a12.8 12.8 0 0 1-1.9-.9l.5-.4a14.3 14.3 0 0 0 9.9 0l.5.4a12.8 12.8 0 0 1-1.9.9l1 1.6a19.8 19.8 0 0 0 5.9-3c.5-4.2-.6-7.9-2.2-11.2zM8.6 13.4c-.9 0-1.7-.9-1.7-2s.7-2 1.7-2 1.7.9 1.7 2-.8 2-1.7 2zm6.7 0c-.9 0-1.7-.9-1.7-2s.7-2 1.7-2 1.7.9 1.7 2-.7 2-1.7 2z"/></svg></span>
+    </a>
+    <a class="fab-option fab-tg" href="https://t.me/seorangabi" target="_blank" rel="noopener" aria-label="Telegram">
+      <span class="fab-option-label">Telegram</span>
+      <span class="fab-option-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 2 15 22 11 13 2 9 22 2"/><line x1="22" y1="2" x2="11" y2="13"/></svg></span>
+    </a>
+  </div>
+  <button type="button" class="fab-main" id="fab-main" aria-expanded="false" aria-controls="fab-options">
+    <span class="fab-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.6-.8L3 21l1.5-5A8 8 0 0 1 3.9 11.5 8.4 8.4 0 0 1 12.5 3.2 8.4 8.4 0 0 1 21 11.5z" fill="none"/><circle cx="8.6" cy="11.6" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="11.6" r="1" fill="currentColor" stroke="none"/><circle cx="16.4" cy="11.6" r="1" fill="currentColor" stroke="none"/></svg></span>
+    <span class="fab-label" data-i18n-id="Pesan<br>disini" data-i18n-en="Order<br>here">Order<br>here</span>
+    <span class="fab-close" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+  </button>
+</div>
 
 <script>
 // ============================================================
@@ -1913,23 +2427,37 @@ const PAKET_DATA = [
   {
     id: "basic",
     nama: "Basic",
-    harga: "Rp 1.000.000",
+    harga: "Rp 700.000",
+    hargaCoret: "Rp 1.000.000",
+
+    // ┌──────────────────────────────────────────────────────────┐
+    // │  PROMO PAKET BASIC — ubah  aktif: false  ↔  aktif: true  │
+    // │  true  = promo menyala (harga promo, badge, countdown,   │
+    // │          dan popup otomatis saat web dibuka)             │
+    // │  false = promo mati, harga kembali normal di atas        │
+    // │  Promo juga OTOMATIS mati sendiri setelah "deadline".    │
+    // └──────────────────────────────────────────────────────────┘
+    promo: {
+      aktif: false,
+      harga: "Rp 500.000",
+      hargaCoret: "Rp 1.000.000",
+      badge: "50%",
+      deadline: "2026-12-31T23:59:59+07:00",  // batas waktu promo (kosongkan "" kalau tanpa batas)
+      popup: true,                            // true = popup promo muncul otomatis sekali per sesi
+    },
     tagline: "Cocok untuk streamer yang baru memulai dengan budget terjangkau.",
-    delivery: "7 Hari",
-    included: ["Starting Screen", "Stinger Transition", "Ending Screen"],
-    notIncluded: ["BRB Screen", "Banner", "Intermission Screen", "Custom Chat"],
+    delivery: "3 Hari Sketch + 5 Hari Proses",
+    included: ["Starting Screen", "Ending Screen"],
+    notIncluded: [],
     qualityTier: [
-      { label: "Concept",         value: "Standar (tidak bisa request)" },
-      { label: "Art Style",       value: "Tidak bisa request style khusus" },
-      { label: "Background",      value: "Flat / Simple" },
-      { label: "Text Animation",  value: "Dengan Animation" },
-      { label: "Visual Effects",  value: "Tidak ada" },
-      { label: "Character",       value: "Karakter Statis" },
-      { label: "Lighting",        value: "Tidak ada" },
-      { label: "Shading",         value: "Base Color" },
-      { label: "Perspective",     value: "Front View" },
-      { label: "Animation",       value: "Basic Animation" },
+      { label: "Animasi Teks", yes: 1 },
+      { label: "Animasi Karakter", yes: 0 },
+      { label: "Custom Artwork", yes: 0 },
+      { label: "Custom Background", yes: 0 },
+      { label: "Custom Concept", yes: 1 },
+      { label: "Custom Art Style", yes: 0 },
     ],
+    revisi: { minor: 1, major: 0 },
     karya: [
       { type: "image", label: "Melcaro Starting", file: "BASIC_MELCARO_STARTING.gif" },
       { type: "image", label: "Melcaro Stinger",  file: "BASIC_MELCARO_STINGER.gif"  },
@@ -1940,23 +2468,21 @@ const PAKET_DATA = [
   {
     id: "standard",
     nama: "Standard",
-    harga: "Rp 2.100.000",
+    harga: "Rp 2.000.000",
+    hargaCoret: "Rp 2.300.000",
     tagline: "Tampilan lebih menarik dengan ilustrasi dan animasi yang lebih hidup.",
-    delivery: "5 Hari",
-    included: ["Starting Screen", "Stinger Transition", "Ending Screen", "BRB Screen", "Banner"],
-    notIncluded: ["Intermission Screen", "Custom Chat"],
+    delivery: "3 Hari Sketch + 7 Hari Proses",
+    included: ["Starting Screen", "Ending Screen", "Stinger Transition", "Banner", "Custom Alert (Donation)"],
+    notIncluded: [],
     qualityTier: [
-      { label: "Concept",         value: "Custom Request" },
-      { label: "Art Style",       value: "Style standar" },
-      { label: "Background",      value: "Illustrated" },
-      { label: "Text Animation",  value: "With Animation" },
-      { label: "Visual Effects",  value: "Basic FX" },
-      { label: "Character",       value: "Half Body" },
-      { label: "Lighting",        value: "Basic" },
-      { label: "Shading",         value: "Cell Shading" },
-      { label: "Perspective",     value: "Dynamic" },
-      { label: "Animation",       value: "Basic Animation" },
+      { label: "Animasi Teks", yes: 1 },
+      { label: "Animasi Karakter", yes: 1 },
+      { label: "Custom Artwork", yes: 1 },
+      { label: "Custom Background", yes: 0 },
+      { label: "Custom Concept", yes: 1 },
+      { label: "Custom Art Style", yes: 0 },
     ],
+    revisi: { minor: 2, major: 1 },
     karya: [
       { type: "image", label: "Celiboy Stinger",  file: "STANDART_PREVIEW_CELIBOY STINGER.webp"    },
       { type: "image", label: "Efkah Ending",     file: "STANDART_PREVIEW_EFKAH FAJARENDING.webp"  },
@@ -1967,23 +2493,21 @@ const PAKET_DATA = [
   {
     id: "premium",
     nama: "Premium",
-    harga: "Rp 5.500.000",
+    harga: "Rp 3.000.000",
+    hargaCoret: "Rp 3.200.000",
     tagline: "Kualitas artwork tertinggi dengan kebebasan penuh menentukan konsep.",
-    delivery: "7 Hari",
-    included: ["Starting Screen", "Stinger Transition", "Ending Screen", "BRB Screen", "Banner", "Intermission Screen", "Custom Chat"],
+    delivery: "3 Hari Sketch + 7 Hari Proses",
+    included: ["Starting Screen", "Ending Screen", "Stinger Transition", "BRB Screen", "Banner", "Custom Alert (Donation + Leaderboard)", "Custom Chat"],
     notIncluded: [],
     qualityTier: [
-      { label: "Concept",         value: "Custom Request" },
-      { label: "Art Style",       value: "Custom Request" },
-      { label: "Background",      value: "Detailed Environment" },
-      { label: "Text Animation",  value: "Custom Request with Animation" },
-      { label: "Visual Effects",  value: "Advanced FX" },
-      { label: "Character",       value: "Full Body" },
-      { label: "Lighting",        value: "Advanced" },
-      { label: "Shading",         value: "Soft & Cell Shading" },
-      { label: "Perspective",     value: "Cinematic" },
-      { label: "Animation",       value: "Premium Motion" },
+      { label: "Animasi Teks", yes: 1 },
+      { label: "Animasi Karakter", yes: 1 },
+      { label: "Custom Artwork", yes: 1 },
+      { label: "Custom Background", yes: 1 },
+      { label: "Custom Concept", yes: 1 },
+      { label: "Custom Art Style", yes: 1 },
     ],
+    revisi: { minor: 3, major: 2 },
     karya: [
       { type: "image", label: "Adeline Ending",       file: "PREMIUM_PREVIEW_ADELINE ENDING.webp"           },
       { type: "image", label: "Cendy Premium",        file: "PREMIUM_PREVIEW_CENDY.webp"                    },
@@ -1997,6 +2521,17 @@ const PAKET_DATA = [
     unggulan: false,
   },
 ];
+
+// ---- Helper promo: dipakai render paket & popup ----
+function promoAktif(promo) {
+  if (!promo || !promo.aktif) return false;
+  if (!promo.deadline) return true;
+  return Date.now() < new Date(promo.deadline).getTime();
+}
+function paketEfektif(p) {
+  if (!promoAktif(p.promo)) return p;
+  return Object.assign({}, p, { harga: p.promo.harga, hargaCoret: p.promo.hargaCoret, _promo: p.promo });
+}
 
 // ============================================================
 // ITEM UTAMA (satuan)
@@ -2191,6 +2726,19 @@ const TR_DICT = {
   "Yang didapatkan": "What you get",
   "Putar Video<br>Testimoni": "Play Testimonial<br>Video",
   "Pesan": "Order",
+  "Promo berakhir dalam": "Promo ends in",
+  "Hari": "Days",
+  "Jam": "Hrs",
+  "Menit": "Min",
+  "Detik": "Sec",
+  "3 Hari Sketch + 5 Hari Proses": "3 Days Sketch + 5 Days Process",
+  "3 Hari Sketch + 7 Hari Proses": "3 Days Sketch + 7 Days Process",
+  "Animasi Teks": "Text Animation",
+  "Animasi Karakter": "Character Animation",
+  "Revisi": "Revisions",
+  "Mayor": "Major",
+  "Ya": "Yes",
+  "Tidak": "No",
 };
 
 function tr(text) {
@@ -2998,7 +3546,8 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     }
 
     function renderTabContent() {
-      const p = PAKET_DATA[activeTab];
+      const p = paketEfektif(PAKET_DATA[activeTab]);
+      const promo = p._promo;
 
       const includedHTML = [
         ...(p.included    || []).map(i => `<li class="yes paket-item-list-item">${i}</li>`),
@@ -3006,8 +3555,8 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
       ].join('');
 
       const qualityHTML = (p.qualityTier || []).map(q =>
-        `<li><span class="qt-label">${q.label}</span><span class="qt-value">${tr(q.value)}</span></li>`
-      ).join('');
+        `<li><span class="qt-label">${tr(q.label)}</span><span class="qt-badge ${q.yes ? 'qt-yes' : 'qt-no'}" aria-label="${q.yes ? tr('Ya') : tr('Tidak')}">${q.yes ? '✓' : '✕'}</span></li>`
+      ).join('') + (p.revisi ? `<li><span class="qt-label">${tr('Revisi')}</span><span class="qt-revisi"><span class="qt-pill">${tr('Minor')} ${p.revisi.minor}</span><span class="qt-pill">${tr('Mayor')} ${p.revisi.major}</span></span></li>` : '');
 
       const karyaHTML = (p.karya || []).map(k => `
         <div class="paket-karya-thumb" data-src="${KARYA_PATH + k.file}" data-label="${k.label}">
@@ -3015,7 +3564,18 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
         </div>
       `).join('');
 
-      const hargaHTML = `<p class="paket-harga">${formatPrice(p.harga)}</p>`;
+      const countdownHTML = (promo && promo.deadline) ? `
+          <div class="paket-countdown" data-deadline="${promo.deadline}">
+            <span class="pc-label">${tr('Promo berakhir dalam')}</span>
+            <div class="pc-timer">
+              <div class="pc-unit"><span class="pc-num" data-unit="d">00</span><span class="pc-unit-label">${tr('Hari')}</span></div>
+              <div class="pc-unit"><span class="pc-num" data-unit="h">00</span><span class="pc-unit-label">${tr('Jam')}</span></div>
+              <div class="pc-unit"><span class="pc-num" data-unit="m">00</span><span class="pc-unit-label">${tr('Menit')}</span></div>
+              <div class="pc-unit"><span class="pc-num" data-unit="s">00</span><span class="pc-unit-label">${tr('Detik')}</span></div>
+            </div>
+          </div>` : '';
+
+      const hargaHTML = `<div class="paket-harga-wrap">${p.hargaCoret ? `<p class="paket-harga-lama">${formatPrice(p.hargaCoret)}</p>` : ''}<div class="paket-harga-row"><p class="paket-harga">${formatPrice(p.harga)}</p>${promo ? `<span class="paket-promo-badge">-${promo.badge}</span>` : ''}</div>${countdownHTML}</div>`;
 
       tabContent.innerHTML = `
         <div class="paket-card ${p.unggulan ? 'unggulan' : ''}">
@@ -3033,18 +3593,18 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
               </div>
               <div class="paket-cta">
                 <a href="https://wa.me/6288228016458?text=Halo%20Abi%2C%20saya%20mau%20pesan%20paket%20${encodeURIComponent(p.nama)}"
-                   class="btn-cta" target="_blank" rel="noopener">${tr('Pesan')} ${p.nama}</a>
+                   class="btn-cta" target="_blank" rel="noopener">${tr('Pesan')} ${p.nama}${promo ? `<span class="btn-promo-badge">-${promo.badge}</span>` : ''}</a>
               </div>
             </div>
             <div class="paket-card-right">
               <div>
-                <p class="paket-included-title">Quality Tier</p>
+                <p class="paket-included-title">Quality Tier ${p.nama}</p>
                 <ul class="quality-tier-list">${qualityHTML}</ul>
               </div>
             </div>
           </div>
           <div class="paket-karya-section">
-            <p class="paket-karya-title">${tr('Contoh karya')}</p>
+            <p class="paket-karya-title">Sample Quality</p>
             <div class="paket-karya-grid">${karyaHTML}</div>
           </div>
         </div>
@@ -3060,6 +3620,13 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     renderTabBtns();
     renderTabContent();
     document.addEventListener('nls:langchange', () => { renderTabBtns(); renderTabContent(); });
+
+    window.switchToPaketTab = (idx) => {
+      if (idx < 0 || idx >= PAKET_DATA.length) return;
+      activeTab = idx;
+      renderTabBtns();
+      renderTabContent();
+    };
   }
 
   const itemSatuanGrid = document.getElementById('item-satuan-grid');
@@ -3077,7 +3644,10 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
           ${karya ? `<img class="ic-slide" src="${firstSrc}" alt="${item.nama}">` : ''}
           <div class="ic-gradient"></div>
           <p class="ic-title">${item.nama}</p>
-          ${dotsHTML ? `<div class="ic-dots">${dotsHTML}</div>` : ''}
+          <div class="ic-bottom">
+            <span class="ic-price" data-harga="${item.harga}">${formatPrice(item.harga)}</span>
+            ${dotsHTML ? `<div class="ic-dots">${dotsHTML}</div>` : ''}
+          </div>
           <span class="ic-cta">${tr('Selengkapnya →')}</span>
         </div>
       `;
@@ -3119,6 +3689,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
     document.addEventListener('nls:langchange', () => {
       itemSatuanGrid.querySelectorAll('.ic-cta').forEach((el) => { el.textContent = tr('Selengkapnya →'); });
+      itemSatuanGrid.querySelectorAll('.ic-price').forEach((el) => { el.textContent = formatPrice(el.dataset.harga); });
     });
   }
 
@@ -3135,7 +3706,10 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
           ${karya ? `<img class="ic-slide" src="${firstSrc}" alt="${item.nama}">` : ''}
           <div class="ic-gradient"></div>
           <p class="ic-title">${item.nama}</p>
-          ${dotsHTML ? `<div class="ic-dots">${dotsHTML}</div>` : ''}
+          <div class="ic-bottom">
+            <span class="ic-price" data-harga="${item.harga}">${formatPrice(item.harga)}</span>
+            ${dotsHTML ? `<div class="ic-dots">${dotsHTML}</div>` : ''}
+          </div>
           <span class="ic-cta">${tr('Selengkapnya →')}</span>
         </div>
       `;
@@ -3178,9 +3752,101 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
     document.addEventListener('nls:langchange', () => {
       thumbGrid.querySelectorAll('.ic-cta').forEach((el) => { el.textContent = tr('Selengkapnya →'); });
+      thumbGrid.querySelectorAll('.ic-price').forEach((el) => { el.textContent = formatPrice(el.dataset.harga); });
     });
   }
 
+})();
+
+// ============================================================
+// PROMO: countdown + popup. Semua digerakkan oleh data "promo"
+// di paket Basic (PAKET_DATA) — tidak perlu ubah kode lain.
+// ============================================================
+(function () {
+  function tick() {
+    document.querySelectorAll('[data-deadline]').forEach((el) => {
+      const deadline = new Date(el.dataset.deadline).getTime();
+      if (isNaN(deadline)) return;
+      const diff = Math.max(0, deadline - Date.now());
+      const vals = {
+        d: Math.floor(diff / 86400000),
+        h: Math.floor((diff % 86400000) / 3600000),
+        m: Math.floor((diff % 3600000) / 60000),
+        s: Math.floor((diff % 60000) / 1000),
+      };
+      Object.keys(vals).forEach((u) => {
+        const n = el.querySelector(`[data-unit="${u}"]`);
+        if (n) n.textContent = String(vals[u]).padStart(2, '0');
+      });
+      el.classList.toggle('pc-ended', diff <= 0);
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+(function () {
+  const overlay = document.getElementById('promo-popup-overlay');
+  if (!overlay) return;
+
+  const idx = PAKET_DATA.findIndex((p) => promoAktif(p.promo) && p.promo.popup !== false);
+  if (idx < 0) return; // tidak ada promo aktif -> popup tidak pernah muncul
+
+  const pkg = paketEfektif(PAKET_DATA[idx]);
+  const promo = pkg._promo;
+  const el = (id) => document.getElementById(id);
+  const STORAGE_KEY = 'nls_promoPopupShown';
+
+  function renderPopup() {
+    const en = window.currentLang === 'en';
+    el('promo-popup-ribbon').textContent = '-' + promo.badge;
+    el('promo-popup-eyebrow').textContent = en ? 'Limited Promo' : 'Promo Terbatas';
+    el('promo-popup-title').textContent = en
+      ? `${pkg.nama} Package ${promo.badge} Off!`
+      : `Paket ${pkg.nama} Diskon ${promo.badge}!`;
+
+    const items = (pkg.included || []).join(' + ');
+    const until = promo.deadline
+      ? new Date(promo.deadline).toLocaleDateString(en ? 'en-US' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+      : '';
+    el('promo-popup-desc').innerHTML =
+      `${items} ${en ? 'for only' : 'cuma'} <strong class="promo-popup-harga-baru">${formatPrice(pkg.harga)}</strong> <span class="promo-popup-harga-lama">${formatPrice(pkg.hargaCoret)}</span>` +
+      (until ? (en ? ` — valid until ${until}.` : ` — berlaku sampai ${until}.`) : '');
+
+    el('promo-popup-cta').textContent = en ? `Claim ${pkg.nama} Promo` : `Klaim Promo ${pkg.nama}`;
+
+    const cd = el('promo-popup-countdown');
+    if (promo.deadline) { cd.dataset.deadline = promo.deadline; cd.style.display = ''; }
+    else { cd.removeAttribute('data-deadline'); cd.style.display = 'none'; }
+  }
+
+  function openPopup() { overlay.classList.add('open'); document.body.classList.add('modal-locked'); }
+  function closePopup() { overlay.classList.remove('open'); document.body.classList.remove('modal-locked'); }
+
+  renderPopup();
+  document.addEventListener('nls:langchange', renderPopup);
+
+  let seen = false;
+  try { seen = !!sessionStorage.getItem(STORAGE_KEY); } catch (_) {}
+  if (!seen) {
+    setTimeout(() => {
+      openPopup();
+      try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (_) {}
+    }, 1400);
+  }
+
+  el('promo-popup-close').addEventListener('click', closePopup);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closePopup(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closePopup();
+  });
+
+  el('promo-popup-cta').addEventListener('click', (e) => {
+    e.preventDefault();
+    closePopup();
+    if (typeof window.switchToPaketTab === 'function') window.switchToPaketTab(idx);
+    setTimeout(() => { document.querySelector('#paket-utama')?.scrollIntoView({ behavior: 'smooth' }); }, 50);
+  });
 })();
 </script>
 
@@ -3235,6 +3901,37 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     });
   });
   imgObserver.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
+<script>
+// Tombol mengambang "Pesan disini": klik buka/tutup, klik di area lain / Esc menutup
+(function () {
+  const fab = document.getElementById('fab');
+  const btn = document.getElementById('fab-main');
+  if (!fab || !btn) return;
+
+  function setOpen(open) {
+    fab.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!fab.classList.contains('open'));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (fab.classList.contains('open') && !fab.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && fab.classList.contains('open')) setOpen(false);
+  });
+
+  fab.querySelectorAll('.fab-option').forEach((a) => {
+    a.addEventListener('click', () => setOpen(false));
+  });
 })();
 </script>
 </body>
