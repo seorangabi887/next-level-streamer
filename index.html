@@ -2429,21 +2429,15 @@ const PAKET_DATA = [
     nama: "Basic",
     harga: "Rp 700.000",
     hargaCoret: "Rp 1.000.000",
-
-    // ┌──────────────────────────────────────────────────────────┐
-    // │  PROMO PAKET BASIC — ubah  aktif: false  ↔  aktif: true  │
-    // │  true  = promo menyala (harga promo, badge, countdown,   │
-    // │          dan popup otomatis saat web dibuka)             │
-    // │  false = promo mati, harga kembali normal di atas        │
-    // │  Promo juga OTOMATIS mati sendiri setelah "deadline".    │
-    // └──────────────────────────────────────────────────────────┘
+    // ── PROMO: ubah  aktif: true / false  untuk menyalakan / mematikan promo.
+    // ── Promo mati otomatis setelah "deadline" lewat (kosongkan deadline = tanpa batas).
     promo: {
-      aktif: false,
+      aktif: true,
       harga: "Rp 500.000",
       hargaCoret: "Rp 1.000.000",
       badge: "50%",
-      deadline: "2026-12-31T23:59:59+07:00",  // batas waktu promo (kosongkan "" kalau tanpa batas)
-      popup: true,                            // true = popup promo muncul otomatis sekali per sesi
+      deadline: "2026-12-31T23:59:59+07:00",
+      popup: true,
     },
     tagline: "Cocok untuk streamer yang baru memulai dengan budget terjangkau.",
     delivery: "3 Hari Sketch + 5 Hari Proses",
@@ -2460,8 +2454,8 @@ const PAKET_DATA = [
     revisi: { minor: 1, major: 0 },
     karya: [
       { type: "image", label: "Melcaro Starting", file: "BASIC_MELCARO_STARTING.gif" },
-      { type: "image", label: "Melcaro Stinger",  file: "BASIC_MELCARO_STINGER.gif"  },
-      { type: "image", label: "Melcaro Ending",   file: "BASIC_MELCARO_ENDING.gif"   },
+      { type: "image", label: "Melcaro Stinger", file: "BASIC_MELCARO_STINGER.gif" },
+      { type: "image", label: "Melcaro Ending", file: "BASIC_MELCARO_ENDING.gif" },
     ],
     unggulan: false,
   },
@@ -2472,7 +2466,13 @@ const PAKET_DATA = [
     hargaCoret: "Rp 2.300.000",
     tagline: "Tampilan lebih menarik dengan ilustrasi dan animasi yang lebih hidup.",
     delivery: "3 Hari Sketch + 7 Hari Proses",
-    included: ["Starting Screen", "Ending Screen", "Stinger Transition", "Banner", "Custom Alert (Donation)"],
+    included: [
+      "Starting Screen",
+      "Ending Screen",
+      "Stinger Transition",
+      "Banner",
+      "Custom Alert (Donation)",
+    ],
     notIncluded: [],
     qualityTier: [
       { label: "Animasi Teks", yes: 1 },
@@ -2484,9 +2484,9 @@ const PAKET_DATA = [
     ],
     revisi: { minor: 2, major: 1 },
     karya: [
-      { type: "image", label: "Celiboy Stinger",  file: "STANDART_PREVIEW_CELIBOY STINGER.webp"    },
-      { type: "image", label: "Efkah Ending",     file: "STANDART_PREVIEW_EFKAH FAJARENDING.webp"  },
-      { type: "image", label: "Swan Ending 2",    file: "STANDART_PREVIEW_SWAN ENDING 2.webp"      },
+      { type: "image", label: "Celiboy Stinger", file: "STANDART_PREVIEW_CELIBOY STINGER.webp" },
+      { type: "image", label: "Efkah Ending", file: "STANDART_PREVIEW_EFKAH FAJARENDING.webp" },
+      { type: "image", label: "Swan Ending 2", file: "STANDART_PREVIEW_SWAN ENDING 2.webp" },
     ],
     unggulan: true,
   },
@@ -2497,7 +2497,15 @@ const PAKET_DATA = [
     hargaCoret: "Rp 3.200.000",
     tagline: "Kualitas artwork tertinggi dengan kebebasan penuh menentukan konsep.",
     delivery: "3 Hari Sketch + 7 Hari Proses",
-    included: ["Starting Screen", "Ending Screen", "Stinger Transition", "BRB Screen", "Banner", "Custom Alert (Donation + Leaderboard)", "Custom Chat"],
+    included: [
+      "Starting Screen",
+      "Ending Screen",
+      "Stinger Transition",
+      "BRB Screen",
+      "Banner",
+      "Custom Alert (Donation + Leaderboard)",
+      "Custom Chat",
+    ],
     notIncluded: [],
     qualityTier: [
       { label: "Animasi Teks", yes: 1 },
@@ -2509,14 +2517,14 @@ const PAKET_DATA = [
     ],
     revisi: { minor: 3, major: 2 },
     karya: [
-      { type: "image", label: "Adeline Ending",       file: "PREMIUM_PREVIEW_ADELINE ENDING.webp"           },
-      { type: "image", label: "Cendy Premium",        file: "PREMIUM_PREVIEW_CENDY.webp"                    },
-      { type: "image", label: "Deul Ending",          file: "PREMIUM_PREVIEW_DEUL ENDING.webp"              },
-      { type: "image", label: "Deul Starting",        file: "PREMIUM_PREVIEW_DEUL STARTING.webp"            },
-      { type: "image", label: "Hitzed Starting",      file: "PREMIUM_PREVIEW_HITZED STARTING.webp"          },
-      { type: "image", label: "Luthfi Ending V2",     file: "PREMIUM_PREVIEW_LUTHFI HALIMAWAN ENDING V2.webp"},
-      { type: "image", label: "Luthfi Starting V2",   file: "PREMIUM_PREVIEW_LUTHFI HALIMAWAN STARTING V2.webp"},
-      { type: "image", label: "Luthfi Starting",      file: "PREMIUM_PREVIEW_LUTHFI HALIMAWAN STARTING.webp"},
+      { type: "image", label: "Adeline Ending", file: "PREMIUM_PREVIEW_ADELINE ENDING.webp" },
+      { type: "image", label: "Cendy Premium", file: "PREMIUM_PREVIEW_CENDY.webp" },
+      { type: "image", label: "Deul Ending", file: "PREMIUM_PREVIEW_DEUL ENDING.webp" },
+      { type: "image", label: "Deul Starting", file: "PREMIUM_PREVIEW_DEUL STARTING.webp" },
+      { type: "image", label: "Hitzed Starting", file: "PREMIUM_PREVIEW_HITZED STARTING.webp" },
+      { type: "image", label: "Luthfi Ending V2", file: "PREMIUM_PREVIEW_LUTHFI HALIMAWAN ENDING V2.webp" },
+      { type: "image", label: "Luthfi Starting V2", file: "PREMIUM_PREVIEW_LUTHFI HALIMAWAN STARTING V2.webp" },
+      { type: "image", label: "Luthfi Starting", file: "PREMIUM_PREVIEW_LUTHFI HALIMAWAN STARTING.webp" },
     ],
     unggulan: false,
   },
