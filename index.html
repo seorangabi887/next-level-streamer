@@ -258,8 +258,20 @@ button { font-family: inherit; color: inherit; border-radius: 0; }
 .galeri { padding-top: var(--gap-section); }
 @media (max-width: 1200px) { .tc-quote { width: 50%; bottom: calc(100% - 20px); right: -12px; } }
 @media (max-width: 860px) {
-  .testi-grid { grid-template-columns: repeat(3, min(76vw, 320px)); gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-left: calc(var(--edge) * -1); margin-right: calc(var(--edge) * -1); padding: 0 var(--edge); }
-  .testi-card { scroll-snap-align: center; }
+  .testi-title { margin-bottom: 24px; }
+  .testi-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .testi-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 96px; padding: 12px 6px; border: none; background: var(--mist); color: var(--navy); text-align: center; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+  .testi-tab img { width: 44px; height: 44px; object-fit: cover; }
+  .testi-tab strong { display: block; font-size: 14px; line-height: 1.15; }
+  .testi-tab small { display: none; }
+  .testi-tab.active { background: var(--navy); color: var(--white); }
+  .testi-grid {
+    grid-template-columns: repeat(3, min(80vw, 340px)); gap: 20px; margin: 20px calc(var(--edge) * -1) 0;
+    padding: 0 calc((100vw - min(80vw, 340px)) / 2);
+    position: relative; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .testi-grid::-webkit-scrollbar { display: none; }
+  .testi-card { scroll-snap-align: center; scroll-snap-stop: always; }
 }
 
 /* ============ GALERI ============ */
@@ -472,6 +484,9 @@ button { font-family: inherit; color: inherit; border-radius: 0; }
 
 /* ============ TOMBOL MENGAMBANG ============ */
 .fab { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 900; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+/* wadah tombol tidak boleh menahan sentuhan/geseran di belakangnya */
+.fab { pointer-events: none; }
+.fab-main, .fab.open .fab-options { pointer-events: auto; }
 .fab-main { position: relative; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px; border: 2px solid var(--navy); background: var(--white); color: var(--navy); font-size: 16px; font-weight: 700; cursor: pointer; }
 .fab-main:hover { background: var(--mustard); }
 @media (max-width: 560px) { .fab-main { height: 50px; padding: 0 16px; font-size: 15px; } }
@@ -582,9 +597,9 @@ button { font-family: inherit; color: inherit; border-radius: 0; }
   <section class="testi-section" id="testimoni">
     <div class="container">
       <h2 class="testi-title" data-i18n-id="Apa Kata Mereka?" data-i18n-en="What They Say">Apa Kata Mereka?</h2>
+      <div class="testi-tabs" id="testi-tabs"></div>
       <div class="testi-grid" id="testi-grid"></div>
     </div>
-    <div class="testi-tabs" id="testi-tabs"></div>
   </section>
 
 
@@ -1642,19 +1657,40 @@ window.setLanguage = function (lang) {
     return b;
   });
 
-  function showTesti(n) {
+  // HP: tab dan geseran saling mengikuti. Desktop: ketiganya tampil, tab disembunyikan.
+  function markTesti(n) {
     activeTesti = n;
     tabEls.forEach((b, i) => {
       b.classList.toggle('active', i === n);
       b.setAttribute('aria-pressed', i === n ? 'true' : 'false');
     });
-    if (grid.querySelector('iframe')) { renderTesti(); return; }
-    grid.querySelectorAll('.testi-card').forEach((card, i) => {
-      card.classList.toggle('active', i === n);
-      const v = card.querySelector('video');
-      if (v) { if (i === n) v.play().catch(() => {}); else v.pause(); }
-    });
   }
+
+  function cardLeft(card) {
+    return card.offsetLeft - (grid.clientWidth - card.offsetWidth) / 2;
+  }
+
+  function showTesti(n) {
+    grid.scrollTo({ left: cardLeft(grid.children[n]), behavior: 'smooth' });
+  }
+
+  let testiFrame = 0;
+  grid.addEventListener('scroll', () => {
+    cancelAnimationFrame(testiFrame);
+    testiFrame = requestAnimationFrame(() => {
+      const cards = [...grid.children];
+      let n = 0;
+      cards.forEach((c, i) => {
+        if (Math.abs(cardLeft(c) - grid.scrollLeft) < Math.abs(cardLeft(cards[n]) - grid.scrollLeft)) n = i;
+      });
+      if (n === activeTesti) return;
+      markTesti(n);
+      cards.forEach((c, i) => {
+        const v = c.querySelector('video');
+        if (v) { if (i === n) v.play().catch(() => {}); else v.pause(); }
+      });
+    });
+  }, { passive: true });
 
   function renderTesti() {
     grid.innerHTML = TESTIMONI_ITEMS.map((item, i) => `
@@ -1762,6 +1798,7 @@ window.setLanguage = function (lang) {
   }
 
   renderTesti();
+  markTesti(0);
   document.addEventListener('nls:langchange', renderTesti);
 })();
 
