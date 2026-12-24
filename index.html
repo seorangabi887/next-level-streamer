@@ -305,7 +305,7 @@ button { font-family: inherit; color: inherit; border-radius: 0; }
 .badge-unggulan { position: absolute; top: 0; right: 0; background: var(--mustard); color: var(--navy); font-size: 13px; font-weight: 700; padding: 4px 12px; }
 
 .paket-card { background: var(--navy); color: var(--white); padding: clamp(24px, 4vw, 60px) clamp(18px, 2.4vw, 34px) clamp(18px, 2.4vw, 34px); }
-.paket-card-top { display: grid; grid-template-columns: 1.25fr 1fr 1.1fr; gap: clamp(28px, 4.4vw, 72px); }
+.paket-card-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(28px, 4.4vw, 72px); }
 .paket-tagline { font-size: 17px; color: var(--on-navy-soft); max-width: 34ch; margin-bottom: 26px; }
 .paket-harga-lama { font-size: 18px; color: var(--on-navy-soft); text-decoration: line-through; font-variant-numeric: tabular-nums; }
 .paket-harga-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -322,15 +322,13 @@ button { font-family: inherit; color: inherit; border-radius: 0; }
 
 .paket-cta { margin-top: 28px; }
 .paket-cta .btn-cta { width: 100%; max-width: 360px; min-height: 60px; font-size: 18px; }
-.paket-delivery { margin-top: 14px; font-size: 15px; color: var(--on-navy-soft); }
 
 .paket-included-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
-.paket-item-list li { padding: 10px 0; border-top: 1px solid var(--navy-line); }
-.paket-item-list li.no { opacity: 0.5; text-decoration: line-through; }
+
 .paket-opsi { margin-top: 24px; }
-.paket-opsi-btns { display: grid; gap: 6px; }
+.paket-opsi-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 360px; }
 .opsi-btn {
-  display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 48px; padding: 0 16px;
+  display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 8px 14px; line-height: 1.3;
   border: 2px solid var(--navy-line); background: none; color: var(--white); font-size: 15px; font-weight: 600; cursor: pointer; text-align: left;
 }
 .opsi-btn:hover { border-color: var(--mustard); }
@@ -338,13 +336,26 @@ button { font-family: inherit; color: inherit; border-radius: 0; }
 .opsi-plus { font-weight: 700; color: var(--mustard); white-space: nowrap; }
 .opsi-btn.active .opsi-plus { color: inherit; }
 
-.quality-tier-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--navy-line); }
-.quality-tier-list li:has(.qt-no) .qt-label { color: var(--on-navy-soft); }
-.qt-badge { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; }
-.qt-yes { background: var(--mustard); color: var(--navy); }
-.qt-no { color: #8f8fb8; }
-.qt-revisi { display: flex; gap: 16px; font-weight: 700; }
+/* Isi paket: item bergambar, angka penting, lalu tingkat kualitas */
+.paket-isi { display: grid; gap: clamp(26px, 2.6vw, 38px); align-content: start; }
+.paket-dapat { background: var(--white); color: var(--navy); padding: clamp(18px, 2vw, 28px); }
+.dapat-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 22px 14px; margin-top: 14px; }
+.dapat-item { display: flex; flex-direction: column; line-height: 1.25; }
+.dapat-item.no { opacity: 0.45; text-decoration: line-through; }
+.pikto { width: 100%; background: var(--navy); fill: var(--mustard); margin-bottom: 9px; }
+.dapat-nama { font-size: 16px; font-weight: 700; }
+.dapat-ket { font-size: 14px; color: var(--ink-soft); }
 
+.paket-angka { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 18px; }
+.angka-n { display: block; font-size: clamp(34px, 3.2vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--mustard); white-space: nowrap; }
+.angka-n small { font-size: 0.55em; font-weight: 700; letter-spacing: 0; }
+.angka-ket { display: block; margin-top: 6px; font-size: 15px; }
+.paket-angka .nol { opacity: 0.6; }
+
+.qt-ya { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px 20px; }
+.qt-ya li { display: flex; align-items: center; gap: 10px; font-weight: 600; line-height: 1.25; }
+.qt-ya svg { flex-shrink: 0; color: var(--mustard); }
+.qt-tidak { margin-top: 16px; font-size: 14px; color: var(--on-navy-soft); }
 .paket-karya-section { margin-top: clamp(32px, 4.4vw, 64px); }
 .paket-karya-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
 .paket-karya-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 44%), 1fr)); gap: 6px; }
@@ -352,12 +363,14 @@ button { font-family: inherit; color: inherit; border-radius: 0; }
 .paket-karya-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .paket-karya-thumb:hover { outline: 4px solid var(--mustard); outline-offset: -4px; }
 
-@media (max-width: 960px) {
-  .paket-card-top { grid-template-columns: 1fr 1fr; }
-  .paket-buy { grid-column: 1 / -1; }
-}
+@media (max-width: 860px) { .paket-card-top { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) {
-  .paket-card-top { grid-template-columns: 1fr; }
+  .paket-dapat { margin: 0 -18px; padding: 24px 18px 26px; }
+  .dapat-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; }
+  .dapat-nama { font-size: 15px; }
+  .paket-angka { grid-template-columns: 1fr 1fr; gap: 20px 12px; justify-content: stretch; }
+  .qt-ya { grid-template-columns: 1fr 1fr; gap: 14px 12px; font-size: 15px; }
+  .paket-opsi-btns, .paket-cta .btn-cta { max-width: none; }
   .paket-tab-btn { padding: 26px 10px 14px; }
   .paket-karya-grid { grid-template-columns: 1fr 1fr; }
   .paket-karya-thumb:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
@@ -1371,7 +1384,10 @@ const TR_DICT = {
   "3 Hari Sketch + 7 Hari Proses": "3 Days Sketch + 7 Days Process",
   "Animasi Teks": "Text Animation",
   "Animasi Karakter": "Character Animation",
-  "Revisi": "Revisions",
+  "Revisi minor": "Minor revisions",
+  "Revisi mayor": "Major revisions",
+  "Proses": "Process",
+  "Tidak termasuk": "Not included",
   "Mayor": "Major",
   "Ya": "Yes",
   "Tidak": "No",
@@ -1935,6 +1951,21 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
       });
     }
 
+    // Gambar kecil 16:9 untuk tiap jenis item, dipilih dari namanya
+    const PIKTO = [
+      [/starting/i, '<path d="M26 10l14 8-14 8z"/>'],
+      [/ending/i,   '<path d="M20 9h24v4H20zM15 16h34v4H15zM24 23h16v4H24z"/>'],
+      [/stinger/i,  '<path d="M20 0h14l-9 36H11zM40 0h7l-9 36h-7z"/>'],
+      [/brb/i,      '<path d="M24 10h6v16h-6zM34 10h6v16h-6z"/>'],
+      [/banner/i,   '<path d="M0 0h64v15H0z"/><circle cx="12" cy="24" r="6"/><path d="M23 20h20v3H23zM23 26h12v3H23z"/>'],
+      [/alert/i,    '<path d="M16 6h32v18H36l-4 6-4-6H16z"/>'],
+      [/chat/i,     '<path d="M38 5h20v5H38zM38 13h14v5H38zM38 21h20v5H38zM38 29h10v3H38z"/>'],
+    ];
+    function piktogram(nama) {
+      const f = PIKTO.find(([re]) => re.test(nama));
+      return `<svg class="pikto" viewBox="0 0 64 36" aria-hidden="true">${f ? f[1] : '<path d="M22 12h20v12H22z"/>'}</svg>`;
+    }
+
     function renderTabContent() {
       const pBase = paketEfektif(PAKET_DATA[activeTab]);
       const promo = pBase._promo;
@@ -1961,14 +1992,34 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
                 </div>
               </div>` : '';
 
-      const includedHTML = [
-        ...(p.included    || []).map(i => `<li class="yes paket-item-list-item">${(pBase.opsi && pil && i === pBase.opsi.itemMatch) ? `${i} (${tr(pil.short)})` : i}</li>`),
-        ...(p.notIncluded || []).map(i => `<li class="no paket-item-list-item">${i}</li>`),
-      ].join('');
+      // Kartu bergambar untuk tiap item. Teks dalam kurung jadi keterangan kecil.
+      const dapat = [
+        ...(p.included    || []).map((i) => ({ i, no: false })),
+        ...(p.notIncluded || []).map((i) => ({ i, no: true })),
+      ];
+      const includedHTML = dapat.map(({ i, no }) => {
+        const m = i.match(/^(.*?)\s*\((.*)\)$/);
+        const nama = m ? m[1] : i;
+        const ket  = (pBase.opsi && pil && i === pBase.opsi.itemMatch) ? tr(pil.short) : (m ? m[2] : '');
+        return `<li class="dapat-item ${no ? 'no' : ''}">${piktogram(nama)}<span class="dapat-nama">${nama}</span>${ket ? `<span class="dapat-ket">${ket}</span>` : ''}</li>`;
+      }).join('');
 
-      const qualityHTML = (p.qualityTier || []).map(q =>
-        `<li><span class="qt-label">${tr(q.label)}</span><span class="qt-badge ${q.yes ? 'qt-yes' : 'qt-no'}" aria-label="${q.yes ? tr('Ya') : tr('Tidak')}">${q.yes ? '✓' : '✕'}</span></li>`
-      ).join('') + (p.revisi ? `<li><span class="qt-label">${tr('Revisi')}</span><span class="qt-revisi"><span class="qt-pill">${tr('Minor')} ${p.revisi.minor}</span><span class="qt-pill">${tr('Mayor')} ${p.revisi.major}</span></span></li>` : '');
+      // Angka penting: "3 Hari Sketch + 7 Hari Proses" -> 3 hari sketch, 7 hari proses, lalu revisi
+      const waktu = [...String(p.delivery || '').matchAll(/(\d+)\s*(Hari|Jam)\s*([^+]*)/gi)];
+      const angka = waktu.map((w) => ({ n: w[1], satuan: tr(w[2]).toLowerCase(), ket: tr(w[3].trim()) }));
+      if (p.revisi) {
+        angka.push({ n: p.revisi.minor, satuan: 'x', ket: tr('Revisi minor') });
+        angka.push({ n: p.revisi.major, satuan: 'x', ket: tr('Revisi mayor') });
+      }
+      const angkaHTML = angka.map((a) =>
+        `<li class="${a.n ? '' : 'nol'}"><span class="angka-n">${a.n}<small>${a.satuan === 'x' ? '×' : ' ' + a.satuan}</small></span><span class="angka-ket">${a.ket}</span></li>`
+      ).join('');
+
+      const qtYa    = (p.qualityTier || []).filter((q) => q.yes);
+      const qtTidak = (p.qualityTier || []).filter((q) => !q.yes);
+      const qualityHTML = `
+              <ul class="qt-ya">${qtYa.map((q) => `<li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l5 5L17.5 5" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>${tr(q.label)}</li>`).join('')}</ul>
+              ${qtTidak.length ? `<p class="qt-tidak">${tr('Tidak termasuk')}: ${qtTidak.map((q) => tr(q.label)).join(', ')}</p>` : ''}`;
 
       const karyaHTML = (p.karya || []).map(k => `
         <div class="paket-karya-thumb" data-src="${KARYA_PATH + k.file}" data-label="${k.label}">
@@ -1995,20 +2046,22 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
             <div class="paket-buy">
               <p class="paket-tagline">${tr(p.tagline)}</p>
               ${hargaHTML}
+              ${opsiHTML}
               <div class="paket-cta">
                 <a href="https://wa.me/6288228016458?text=${encodeURIComponent('Halo Abi, saya mau pesan paket ' + p.nama + (pil ? ' (' + pil.label + ')' : '') + ' - ' + p.harga)}"
                    class="btn-cta" target="_blank" rel="noopener">${tr('Pesan')} ${p.nama}</a>
               </div>
-              <p class="paket-delivery">Delivery ${tr(p.delivery)}</p>
             </div>
-            <div>
-              <p class="paket-included-title">${tr('Yang didapatkan')}</p>
-              <ul class="paket-item-list">${includedHTML}</ul>
-              ${opsiHTML}
-            </div>
-            <div>
-              <p class="paket-included-title">Quality Tier ${p.nama}</p>
-              <ul class="quality-tier-list">${qualityHTML}</ul>
+            <div class="paket-isi">
+              <div class="paket-dapat">
+                <p class="paket-included-title">${tr('Yang didapatkan')}: ${(p.included || []).length} item</p>
+                <ul class="dapat-list">${includedHTML}</ul>
+              </div>
+              <ul class="paket-angka">${angkaHTML}</ul>
+              <div class="paket-quality">
+                <p class="paket-included-title">Quality Tier ${p.nama}</p>
+                ${qualityHTML}
+              </div>
             </div>
           </div>
           <div class="paket-karya-section">
@@ -2017,6 +2070,8 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
           </div>
         </div>
       `;
+
+      if (window.nlsTick) window.nlsTick(); // hitung mundur langsung terisi
 
       tabContent.querySelectorAll('.opsi-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2241,6 +2296,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   }
   tick();
   setInterval(tick, 1000);
+  window.nlsTick = tick;
 })();
 
 (function () {
