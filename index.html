@@ -1954,6 +1954,361 @@ body.modal-locked {
   color: var(--navy);
 }
 
+
+/* ===== Deskripsi section Item Satuan ===== */
+.section-title + .section-desc {
+  margin-top: -20px;
+  margin-bottom: 32px;
+  max-width: 620px;
+  font-size: 15px;
+  color: var(--navy-soft);
+}
+.dark-section .section-desc { color: var(--dark-text-soft); }
+
+/* ===== Pilihan opsi paket (banner statis / animasi) ===== */
+.paket-opsi { display: flex; flex-direction: column; }
+.paket-opsi-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.opsi-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--dark-border);
+  background: transparent;
+  color: var(--dark-text-soft);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.opsi-btn:hover { border-color: var(--dark-accent); color: var(--dark-text); }
+.opsi-btn.active { border-color: var(--dark-accent); background: rgba(236,180,77,0.14); color: var(--dark-text); }
+.opsi-btn:focus-visible { outline: 3px solid var(--dark-accent); outline-offset: 2px; }
+.opsi-plus { font-size: 12px; font-weight: 700; color: var(--dark-accent); }
+
+/* ===== Badge NEW + tombol keranjang di kartu item ===== */
+.item-card-v2 .ic-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  background: var(--dark-accent);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  pointer-events: none;
+}
+.item-card-v2.has-badge .ic-title { padding-right: 92px; }
+.corner-ribbon {
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35));
+}
+.corner-ribbon.right { right: 0; }
+.corner-ribbon.left { left: 0; }
+.newitem-box { position: relative; overflow: hidden; }
+.newitem-box .corner-ribbon { width: 96px; height: 96px; top: 0; }
+
+.item-card-v2 .ic-actions {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.item-card-v2 .ic-cta { position: static; }
+
+.ic-cart {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.16);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.ic-cart:hover { background: var(--dark-accent); color: var(--navy); border-color: var(--dark-accent); transform: scale(1.08); }
+.ic-cart:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ic-cart-plus {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--dark-accent);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+.ic-cart.added { background: #2e9b5f; border-color: #2e9b5f; color: #fff; }
+.ic-cart.added .ic-cart-plus { background: #fff; color: #2e9b5f; }
+
+.modal-cart-btn {
+  width: 100%;
+  text-align: center;
+  margin-top: 8px;
+  background: var(--dark-accent);
+  color: var(--navy);
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== KERANJANG ===== */
+.cart-fab {
+  position: fixed;
+  right: calc(max(18px, env(safe-area-inset-right)) + 78px);
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 7px);
+  z-index: 900;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--dark-accent);
+  background: var(--navy);
+  color: var(--bg-main);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  transition: transform 0.15s ease;
+}
+.cart-fab.show { display: flex; animation: cartPop 0.3s cubic-bezier(0.22,1,0.36,1); }
+.cart-fab:hover { transform: scale(1.07); }
+.cart-fab:focus-visible { outline: 3px solid var(--dark-accent); outline-offset: 3px; }
+.cart-fab.bump { animation: cartBump 0.35s ease; }
+@keyframes cartPop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes cartBump { 0%,100% { transform: scale(1); } 45% { transform: scale(1.18); } }
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--dark-accent);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 22px;
+  text-align: center;
+}
+@media (max-width: 560px) {
+  .cart-fab { right: calc(max(18px, env(safe-area-inset-right)) + 72px); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 4px); width: 52px; height: 52px; }
+}
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(13,13,32,0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+.cart-overlay.open { opacity: 1; visibility: visible; }
+
+.cart-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(410px, 100%);
+  background: var(--bg-main);
+  color: var(--navy);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: -12px 0 40px rgba(0,0,0,0.3);
+}
+.cart-overlay.open .cart-panel { transform: none; }
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.cart-head h3 { font-family: var(--font-display); font-size: 28px; font-weight: 400; letter-spacing: 0.5px; }
+.cart-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.cart-close:focus-visible { outline: 3px solid var(--navy-soft); outline-offset: 2px; }
+
+.cart-body { flex: 1; overflow-y: auto; padding: 8px 22px; }
+.cart-empty { text-align: center; padding: 56px 10px; color: var(--navy-soft); font-size: 14px; }
+.cart-empty strong { display: block; font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+
+.cart-list { list-style: none; }
+.cart-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.cart-name { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.cart-price { font-size: 13px; color: var(--navy-soft); margin-top: 2px; }
+.cart-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-soft);
+  border-radius: 99px;
+  background: var(--bg-card);
+}
+.cart-qty button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.cart-qty button:hover { background: rgba(25,25,57,0.08); }
+.cart-qty span { min-width: 22px; text-align: center; font-size: 14px; font-weight: 700; }
+.cart-rm {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--navy-soft);
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.cart-rm:hover { background: rgba(210,75,75,0.12); color: #d24b4b; }
+
+.cart-foot { padding: 16px 22px 22px; border-top: 1px solid var(--border-soft); background: var(--bg-card); }
+.cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-weight: 700; }
+.cart-total b { font-size: 22px; }
+.cart-foot .btn-cta { display: block; width: 100%; text-align: center; border: none; cursor: pointer; }
+.cart-wa { background: #25D366; color: #0b3d1e; }
+.cart-copy { margin-top: 8px; background: transparent; color: var(--navy); border: 1.5px solid var(--navy) !important; }
+.cart-note { font-size: 12px; color: var(--navy-soft); margin-top: 8px; text-align: center; }
+.cart-clear {
+  display: block;
+  margin: 12px auto 0;
+  background: none;
+  border: none;
+  color: var(--navy-soft);
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cart-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100% - 32px);
+  background: var(--navy);
+  color: var(--bg-main);
+  border: 1px solid var(--dark-accent);
+  padding: 11px 16px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.25s ease, visibility 0.2s;
+}
+.cart-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.cart-toast button {
+  border: none;
+  background: var(--dark-accent);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ===== POPUP ITEM BARU ===== */
+.newitem-box { max-width: 540px; }
+.newitem-box .promo-popup-title { margin-bottom: 16px; }
+.newitem-media { margin-bottom: 0 !important; }
+.newitem-pill {
+  display: inline-block;
+  background: var(--dark-accent);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 5px 16px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.newitem-media {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0d20;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 20px;
+  border: 1px solid rgba(247,243,233,0.1);
+}
+.newitem-media video,
+.newitem-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.newitem-later {
+  display: block;
+  margin: 12px auto 0;
+  background: none;
+  border: none;
+  color: var(--dark-text-soft);
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 </style>
 </head>
 <body>
@@ -2057,6 +2412,7 @@ body.modal-locked {
     <div class="container">
       <p class="eyebrow" data-i18n-id="Pesan satuan" data-i18n-en="Order individually">Order individually</p>
       <h2 class="section-title" data-i18n-id="Item Satuan" data-i18n-en="Single Items">Single Items</h2>
+      <p class="section-desc" data-i18n-id="Kamu bisa kustomisasi paketmu sendiri di sini. Semua item satuan berkualitas Standard." data-i18n-en="Build your own package here. All single items are Standard quality.">Build your own package here. All single items are Standard quality.</p>
       <div class="item-grid-v2" id="item-satuan-grid"></div>
     </div>
   </section>
@@ -2157,6 +2513,18 @@ body.modal-locked {
   </div>
 </div>
 
+<!-- ===== POPUP ITEM BARU (diatur lewat ITEM_BARU_POPUP di bagian data) ===== -->
+<div class="promo-popup-overlay" id="newitem-overlay">
+  <div class="promo-popup-box newitem-box" role="dialog" aria-modal="true" aria-labelledby="newitem-title">
+    <button class="promo-popup-close" id="newitem-close" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <span id="newitem-ribbon"></span>
+    <h3 class="promo-popup-title" id="newitem-title"></h3>
+    <div class="newitem-media" id="newitem-media"></div>
+  </div>
+</div>
+
 <!-- ===== MODAL DETAIL PRODUK (dipakai bersama semua level: paket, item, add-on) ===== -->
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -2188,6 +2556,7 @@ body.modal-locked {
       <div class="modal-karya-grid" id="modal-karya-grid"></div>
     </div>
 
+    <button type="button" class="btn-cta modal-cart-btn" id="modal-cart-btn" style="display:none">+ Add to cart</button>
     <a href="#kontak" class="btn-cta modal-cta" id="modal-cta" data-i18n-id="Pesan sekarang" data-i18n-en="Order now">Order now</a>
   </div>
 </div>
@@ -2441,7 +2810,7 @@ const PAKET_DATA = [
     },
     tagline: "Cocok untuk streamer yang baru memulai dengan budget terjangkau.",
     delivery: "3 Hari Sketch + 5 Hari Proses",
-    included: ["Starting Screen", "Ending Screen"],
+    included: ["Starting Screen", "Ending Screen", "Static Banner"],
     notIncluded: [],
     qualityTier: [
       { label: "Animasi Teks", yes: 1 },
@@ -2473,6 +2842,16 @@ const PAKET_DATA = [
       "Banner",
       "Custom Alert (Donation)",
     ],
+    // Pilihan jenis banner (client memilih di halaman). "tambah" = biaya tambahan (angka, rupiah).
+    // itemMatch = nama item di daftar "included" yang menampilkan pilihan ini.
+    opsi: {
+      itemMatch: "Banner",
+      judul: "Pilih jenis banner",
+      pilihan: [
+        { id: "statis",  label: "Banner Statis",  short: "Statis",  tambah: 0 },
+        { id: "animasi", label: "Banner Animasi", short: "Animasi", tambah: 200000 },
+      ],
+    },
     notIncluded: [],
     qualityTier: [
       { label: "Animasi Teks", yes: 1 },
@@ -2530,6 +2909,34 @@ const PAKET_DATA = [
   },
 ];
 
+// ============================================================
+// POPUP "ITEM BARU" — muncul sekali per sesi saat web dibuka (tanpa harga).
+// aktif: false -> popup tidak muncul. itemId harus sama dengan id di ITEM_UTAMA / ADD_ON.
+// videoUrl: video sample di R2 (videos.nextlevelstream.my.id). Kosongkan "" kalau belum ada video.
+// ============================================================
+const ITEM_BARU_POPUP = {
+  aktif: true,
+  itemId: "bannerAnimasi", // media popup = gambar/GIF pertama dari item ini (karya[0])
+};
+
+// ---- Pita sudut "NEW" (SVG). side: 'left' atau 'right' ----
+let _ribbonN = 0;
+function ribbonSVG(side, label) {
+  const id = 'rbg' + (++_ribbonN);
+  const r = side === 'right';
+  const tx = r ? 70 : 30, rot = r ? 45 : -45;
+  const flip = r ? ' transform="translate(100 0) scale(-1 1)"' : '';
+  return '<svg class="corner-ribbon ' + side + '" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4544c"/><stop offset="1" stop-color="#c81d17"/></linearGradient></defs>' +
+    '<g' + flip + '><path d="M70 0H100L82 7Z" fill="#6f0f0c"/><path d="M0 70V100L7 82Z" fill="#6f0f0c"/>' +
+    '<path d="M0 18Q0 0 18 0H76L0 76Z" fill="url(#' + id + ')"/></g>' +
+    '<text x="' + tx + '" y="30" transform="rotate(' + rot + ' ' + tx + ' 30)" text-anchor="middle" dominant-baseline="central" font-family="Poppins,Arial,sans-serif" font-size="' + (label.length > 3 ? 12 : 17) + '" font-weight="600" letter-spacing="1" fill="#fff">' + label + '</text></svg>';
+}
+
+// ---- Helper harga (angka <-> teks "Rp 1.000.000") ----
+function rpNum(s) { return parseInt(String(s || '').replace(/\D/g, ''), 10) || 0; }
+function rpFmt(n) { return 'Rp ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
 // ---- Helper promo: dipakai render paket & popup ----
 function promoAktif(promo) {
   if (!promo || !promo.aktif) return false;
@@ -2553,7 +2960,7 @@ const ITEM_UTAMA = [
       { type: "image", label: "Swan Starting",    file: "PREVIEW_SWAN STARTING.webp"   },
     ]
   },
-  { id: "stinger", nama: "Stinger Transition", harga: "Rp 400.000",
+  { id: "stinger", nama: "Stinger Transition", harga: "Rp 450.000",
     deskripsi: "Transisi animasi singkat saat pergantian scene di OBS/Streamlabs.",
     karya: [
       { type: "image", label: "Wielino Stinger",          file: "PREVIEW_STINGER_WIELINO.gif" },
@@ -2587,6 +2994,15 @@ const ITEM_UTAMA = [
       { type: "image", label: "Bubble Banner",       file: "PREVIEW_BUBBLE BANNER.webp"   },
       { type: "image", label: "Even Banner",         file: "PREVIEW_EVEN_BANNER.webp"     },
       { type: "image", label: "Efkah Fajar Concept", file: "PREVIEW_EFKAH FAJAR CONCEPT.webp" },
+    ]
+  },
+  // badge: "NEW" -> tampil badge di kartu. Hapus baris badge kalau sudah tidak baru.
+  // File gambar di bawah harus diunggah ke R2 folder assets/images/karya/
+  { id: "bannerAnimasi", nama: "Animated YouTube Banner", harga: "Rp 500.000", badge: "NEW",
+    deskripsi: "Banner header channel YouTube yang bergerak, bikin channel-mu tampil lebih hidup dan beda dari yang lain.",
+    karya: [
+      { type: "image", label: "Animated Banner 1", file: "PREVIEW_ANIMATED_YT_BANNER_1.gif" },
+      { type: "image", label: "Animated Banner 2", file: "PREVIEW_ANIMATED_YT_BANNER_2.gif" },
     ]
   },
 ];
@@ -2734,6 +3150,14 @@ const TR_DICT = {
   "Yang didapatkan": "What you get",
   "Putar Video<br>Testimoni": "Play Testimonial<br>Video",
   "Pesan": "Order",
+  "Pilih jenis banner": "Choose banner type",
+  "Banner Statis": "Static Banner",
+  "Banner Animasi": "Animated Banner",
+  "Statis": "Static",
+  "Animasi": "Animated",
+  "Tambah ke keranjang": "Add to cart",
+  "Ditambahkan": "Added",
+  "Banner header channel YouTube yang bergerak, bikin channel-mu tampil lebih hidup dan beda dari yang lain.": "An animated YouTube channel header banner that makes your channel look more alive and stand out.",
   "Promo berakhir dalam": "Promo ends in",
   "Hari": "Days",
   "Jam": "Hrs",
@@ -3464,11 +3888,23 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   const modalBenefitList = document.getElementById('modal-benefit-list');
   const modalKaryaGrid = document.getElementById('modal-karya-grid');
   const modalCta      = document.getElementById('modal-cta');
+  const modalCartBtn  = document.getElementById('modal-cart-btn');
 
-  function openModal({ nama, harga, deskripsi, included, notIncluded, qualityTier, karya, delivery }) {
+  function openModal({ nama, harga, deskripsi, included, notIncluded, qualityTier, karya, delivery, cartId }) {
     modalTitle.textContent   = nama;
     modalPrice.textContent   = harga;
     modalDeskripsi.textContent = deskripsi || '';
+
+    if (modalCartBtn) {
+      if (cartId) {
+        modalCartBtn.style.display = '';
+        modalCartBtn.dataset.cartId = cartId;
+        modalCartBtn.textContent = '+ ' + tr('Tambah ke keranjang');
+      } else {
+        modalCartBtn.style.display = 'none';
+        modalCartBtn.dataset.cartId = '';
+      }
+    }
 
     if (delivery) {
       modalDelivery.textContent = '⏱ Delivery ' + delivery;
@@ -3523,6 +3959,16 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   if (modalOverlay) modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalOverlay?.classList.contains('open')) closeModal(); });
 
+  if (modalCartBtn) {
+    modalCartBtn.addEventListener('click', () => {
+      const id = modalCartBtn.dataset.cartId;
+      if (!id || !window.nlsCart) return;
+      window.nlsCart.add(id);
+      modalCartBtn.textContent = '✓ ' + tr('Ditambahkan');
+      setTimeout(() => { modalCartBtn.textContent = '+ ' + tr('Tambah ke keranjang'); }, 1200);
+    });
+  }
+
   if (modalCta) {
     modalCta.addEventListener('click', (e) => {
       e.preventDefault();
@@ -3536,6 +3982,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
   if (tabBtns && tabContent && typeof PAKET_DATA !== 'undefined') {
     let activeTab = 0;
+    const OPSI_PILIH = {}; // paketId -> id pilihan (misal banner statis / animasi)
 
     function renderTabBtns() {
       tabBtns.innerHTML = PAKET_DATA.map((p, i) => `
@@ -3554,11 +4001,33 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     }
 
     function renderTabContent() {
-      const p = paketEfektif(PAKET_DATA[activeTab]);
-      const promo = p._promo;
+      const pBase = paketEfektif(PAKET_DATA[activeTab]);
+      const promo = pBase._promo;
+
+      let pil = null;
+      if (pBase.opsi) {
+        const pid = OPSI_PILIH[pBase.id] || pBase.opsi.pilihan[0].id;
+        pil = pBase.opsi.pilihan.find((x) => x.id === pid) || pBase.opsi.pilihan[0];
+      }
+      const tambah = pil ? (pil.tambah || 0) : 0;
+      const p = tambah ? Object.assign({}, pBase, {
+        harga: rpFmt(rpNum(pBase.harga) + tambah),
+        hargaCoret: pBase.hargaCoret ? rpFmt(rpNum(pBase.hargaCoret) + tambah) : pBase.hargaCoret,
+      }) : pBase;
+
+      const opsiHTML = pBase.opsi ? `
+              <div class="paket-opsi">
+                <p class="paket-included-title">${tr(pBase.opsi.judul)}</p>
+                <div class="paket-opsi-btns">
+                  ${pBase.opsi.pilihan.map((o) => `
+                    <button type="button" class="opsi-btn ${pil && o.id === pil.id ? 'active' : ''}" data-opsi="${o.id}" aria-pressed="${pil && o.id === pil.id ? 'true' : 'false'}">
+                      ${tr(o.label)}${o.tambah ? `<span class="opsi-plus">+${formatPrice(rpFmt(o.tambah))}</span>` : ''}
+                    </button>`).join('')}
+                </div>
+              </div>` : '';
 
       const includedHTML = [
-        ...(p.included    || []).map(i => `<li class="yes paket-item-list-item">${i}</li>`),
+        ...(p.included    || []).map(i => `<li class="yes paket-item-list-item">${(pBase.opsi && pil && i === pBase.opsi.itemMatch) ? `${i} (${tr(pil.short)})` : i}</li>`),
         ...(p.notIncluded || []).map(i => `<li class="no paket-item-list-item">${i}</li>`),
       ].join('');
 
@@ -3595,12 +4064,13 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
               </div>
               ${hargaHTML}
               <p class="paket-delivery">⏱ Delivery ${tr(p.delivery)}</p>
+              ${opsiHTML}
               <div>
                 <p class="paket-included-title">${tr('Yang didapatkan')}</p>
                 <ul class="paket-item-list">${includedHTML}</ul>
               </div>
               <div class="paket-cta">
-                <a href="https://wa.me/6288228016458?text=Halo%20Abi%2C%20saya%20mau%20pesan%20paket%20${encodeURIComponent(p.nama)}"
+                <a href="https://wa.me/6288228016458?text=${encodeURIComponent('Halo Abi, saya mau pesan paket ' + p.nama + (pil ? ' (' + pil.label + ')' : '') + ' - ' + p.harga)}"
                    class="btn-cta" target="_blank" rel="noopener">${tr('Pesan')} ${p.nama}${promo ? `<span class="btn-promo-badge">-${promo.badge}</span>` : ''}</a>
               </div>
             </div>
@@ -3617,6 +4087,13 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
           </div>
         </div>
       `;
+
+      tabContent.querySelectorAll('.opsi-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          OPSI_PILIH[pBase.id] = btn.dataset.opsi;
+          renderTabContent();
+        });
+      });
 
       tabContent.querySelectorAll('.paket-karya-thumb').forEach(thumb => {
         thumb.addEventListener('click', () => {
@@ -3641,6 +4118,19 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   if (itemSatuanGrid && typeof ITEM_UTAMA !== 'undefined' && typeof ADD_ON !== 'undefined') {
     const ITEM_SATUAN_ALL = [...ITEM_UTAMA, ...ADD_ON];
 
+    window.openItemSatuan = (id) => {
+      const item = ITEM_SATUAN_ALL.find(i => i.id === id);
+      if (!item) return;
+      openModal({
+        nama: item.nama,
+        harga: formatPrice(item.harga),
+        deskripsi: tr(item.deskripsi),
+        included: [item.nama],
+        karya: item.karya || [],
+        cartId: item.id,
+      });
+    };
+
     itemSatuanGrid.innerHTML = ITEM_SATUAN_ALL.map((item) => {
       const karya = item.karya && item.karya.length ? item.karya : null;
       const firstSrc = karya ? KARYA_PATH + karya[0].file : '';
@@ -3648,15 +4138,22 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
         ? karya.map((_, i) => `<div class="ic-dot ${i === 0 ? 'active' : ''}"></div>`).join('')
         : '';
       return `
-        <div class="item-card-v2" data-item-id="${item.id}">
+        <div class="item-card-v2 ${item.badge ? 'has-badge' : ''}" data-item-id="${item.id}">
           ${karya ? `<img class="ic-slide" src="${firstSrc}" alt="${item.nama}">` : ''}
+          ${item.badge ? ribbonSVG('right', item.badge) : ''}
           <div class="ic-gradient"></div>
           <p class="ic-title">${item.nama}</p>
           <div class="ic-bottom">
             <span class="ic-price" data-harga="${item.harga}">${formatPrice(item.harga)}</span>
             ${dotsHTML ? `<div class="ic-dots">${dotsHTML}</div>` : ''}
           </div>
-          <span class="ic-cta">${tr('Selengkapnya →')}</span>
+          <div class="ic-actions">
+            <span class="ic-cta">${tr('Selengkapnya →')}</span>
+            <button type="button" class="ic-cart" data-cart-id="${item.id}" aria-label="${tr('Tambah ke keranjang')}" title="${tr('Tambah ke keranjang')}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6"/></svg>
+              <span class="ic-cart-plus">+</span>
+            </button>
+          </div>
         </div>
       `;
     }).join('');
@@ -3683,15 +4180,16 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
     itemSatuanGrid.querySelectorAll('.item-card-v2').forEach(card => {
       card.addEventListener('click', () => {
-        const item = ITEM_SATUAN_ALL.find(i => i.id === card.dataset.itemId);
-        if (!item) return;
-        openModal({
-          nama: item.nama,
-          harga: formatPrice(item.harga),
-          deskripsi: tr(item.deskripsi),
-          included: [item.nama],
-          karya: item.karya || [],
-        });
+        window.openItemSatuan(card.dataset.itemId);
+      });
+    });
+
+    itemSatuanGrid.querySelectorAll('.ic-cart').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (window.nlsCart) window.nlsCart.add(btn.dataset.cartId);
+        btn.classList.add('added');
+        setTimeout(() => btn.classList.remove('added'), 1100);
       });
     });
 
@@ -3718,7 +4216,9 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
             <span class="ic-price" data-harga="${item.harga}">${formatPrice(item.harga)}</span>
             ${dotsHTML ? `<div class="ic-dots">${dotsHTML}</div>` : ''}
           </div>
-          <span class="ic-cta">${tr('Selengkapnya →')}</span>
+          <div class="ic-actions">
+            <span class="ic-cta">${tr('Selengkapnya →')}</span>
+          </div>
         </div>
       `;
     }).join('');
@@ -3829,7 +4329,11 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   }
 
   function openPopup() { overlay.classList.add('open'); document.body.classList.add('modal-locked'); }
-  function closePopup() { overlay.classList.remove('open'); document.body.classList.remove('modal-locked'); }
+  function closePopup(fromCta) {
+    overlay.classList.remove('open');
+    document.body.classList.remove('modal-locked');
+    document.dispatchEvent(new CustomEvent('nls:promo-popup-closed', { detail: { fromCta: fromCta === true } }));
+  }
 
   renderPopup();
   document.addEventListener('nls:langchange', renderPopup);
@@ -3855,6 +4359,256 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     if (typeof window.switchToPaketTab === 'function') window.switchToPaketTab(idx);
     setTimeout(() => { document.querySelector('#paket-utama')?.scrollIntoView({ behavior: 'smooth' }); }, 50);
   });
+})();
+
+// ============================================================
+// KERANJANG item satuan: tambah / ubah jumlah / hapus, lalu kirim
+// pesanan lewat WhatsApp atau salin teksnya (untuk IG/Discord/Telegram).
+// Isi keranjang disimpan di browser pengunjung (localStorage).
+// ============================================================
+(function () {
+  const KEY = 'nls_cart';
+  const WA = '6288228016458';
+  const L = (id, en) => (window.currentLang === 'en' ? en : id);
+  const find = (id) => [...ITEM_UTAMA, ...ADD_ON].find((i) => i.id === id);
+
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { cart = []; }
+  if (!Array.isArray(cart)) cart = [];
+  cart = cart
+    .filter((c) => c && find(c.id) && Number(c.qty) > 0)
+    .map((c) => ({ id: c.id, qty: Math.min(99, Math.max(1, Number(c.qty) | 0)) }));
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (_) {} }
+  const count = () => cart.reduce((n, c) => n + c.qty, 0);
+  const total = () => cart.reduce((n, c) => n + rpNum(find(c.id).harga) * c.qty, 0);
+
+  function message() {
+    const lines = cart.map((c, i) => {
+      const it = find(c.id);
+      return `${i + 1}. ${it.nama} x${c.qty} - ${rpFmt(rpNum(it.harga) * c.qty)}`;
+    });
+    return 'Halo Abi, saya mau pesan item satuan berikut:\n' + lines.join('\n') +
+      '\n\nTotal: ' + rpFmt(total()) + '\n\nMohon info selanjutnya ya, terima kasih!';
+  }
+
+  // ---- DOM ----
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'cart-fab';
+  fab.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6"/></svg><span class="cart-count">0</span>';
+  document.body.appendChild(fab);
+
+  const overlay = document.createElement('div');
+  overlay.className = 'cart-overlay';
+  overlay.innerHTML = '<aside class="cart-panel" role="dialog" aria-modal="true"></aside>';
+  document.body.appendChild(overlay);
+  const panel = overlay.firstChild;
+
+  const toast = document.createElement('div');
+  toast.className = 'cart-toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+
+  function renderFab() {
+    const n = count();
+    fab.classList.toggle('show', n > 0);
+    fab.querySelector('.cart-count').textContent = n;
+    fab.setAttribute('aria-label', L('Buka keranjang', 'Open cart') + ' (' + n + ')');
+  }
+
+  function renderPanel() {
+    const closeIcon = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    let body, foot = '';
+    if (!cart.length) {
+      body = '<div class="cart-empty"><strong>' + L('Keranjang masih kosong', 'Your cart is empty') + '</strong>' +
+        L('Tambahkan item satuan dengan tombol keranjang di kartu produk.', 'Add single items with the cart button on each product card.') + '</div>';
+    } else {
+      body = '<ul class="cart-list">' + cart.map((c) => {
+        const it = find(c.id);
+        return '<li class="cart-row"><div><p class="cart-name">' + it.nama + '</p><p class="cart-price">' + formatPrice(it.harga) + '</p></div>' +
+          '<div class="cart-qty"><button type="button" data-a="dec" data-id="' + c.id + '" aria-label="-">−</button><span>' + c.qty + '</span><button type="button" data-a="inc" data-id="' + c.id + '" aria-label="+">+</button></div>' +
+          '<button type="button" class="cart-rm" data-a="rm" data-id="' + c.id + '" aria-label="' + L('Hapus', 'Remove') + '">×</button></li>';
+      }).join('') + '</ul>';
+      foot = '<div class="cart-foot">' +
+        '<div class="cart-total"><span>Total</span><b>' + formatPrice(rpFmt(total())) + '</b></div>' +
+        '<a class="btn-cta cart-wa" id="cart-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(message()) + '">' + L('Pesan via WhatsApp', 'Order via WhatsApp') + '</a>' +
+        '<button type="button" class="btn-cta cart-copy" data-a="copy">' + L('Salin pesanan', 'Copy order') + '</button>' +
+        '<p class="cart-note">' + L('Salin pesanan lalu kirim lewat Instagram, Discord, atau Telegram.', 'Copy the order and send it via Instagram, Discord, or Telegram.') + '</p>' +
+        '<button type="button" class="cart-clear" data-a="clear">' + L('Kosongkan keranjang', 'Clear cart') + '</button></div>';
+    }
+    panel.setAttribute('aria-label', L('Keranjang', 'Cart'));
+    panel.innerHTML = '<div class="cart-head"><h3>' + L('Keranjang', 'Cart') + '</h3><button type="button" class="cart-close" data-a="close" aria-label="' + L('Tutup', 'Close') + '">' + closeIcon + '</button></div>' +
+      '<div class="cart-body">' + body + '</div>' + foot;
+  }
+
+  function render() { renderFab(); renderPanel(); }
+
+  const anyOverlayOpen = () => !!document.querySelector('.modal-overlay.open, .lightbox-overlay.open, .promo-popup-overlay.open');
+  function open() { render(); overlay.classList.add('open'); document.body.classList.add('modal-locked'); }
+  function close() {
+    overlay.classList.remove('open');
+    if (!anyOverlayOpen()) document.body.classList.remove('modal-locked');
+  }
+
+  let toastTimer;
+  function showToast(text) {
+    toast.innerHTML = '<span></span><button type="button">' + L('Lihat keranjang', 'View cart') + '</button>';
+    toast.firstChild.textContent = text;
+    toast.querySelector('button').addEventListener('click', () => { toast.classList.remove('show'); open(); });
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallback(text));
+    }
+    return Promise.resolve(fallback(text));
+  }
+  function fallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+  }
+
+  panel.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-a]');
+    if (!b) return;
+    const a = b.dataset.a, id = b.dataset.id;
+    const row = cart.find((c) => c.id === id);
+    if (a === 'close') { close(); return; }
+    if (a === 'inc' && row) row.qty = Math.min(99, row.qty + 1);
+    else if (a === 'dec' && row) { row.qty -= 1; if (row.qty <= 0) cart = cart.filter((c) => c.id !== id); }
+    else if (a === 'rm') cart = cart.filter((c) => c.id !== id);
+    else if (a === 'clear') cart = [];
+    else if (a === 'copy') {
+      copyText(message()).then(() => {
+        b.textContent = '✓ ' + L('Tersalin', 'Copied');
+        setTimeout(() => { b.textContent = L('Salin pesanan', 'Copy order'); }, 1400);
+      });
+      return;
+    }
+    save();
+    render();
+  });
+
+  fab.addEventListener('click', open);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+  document.addEventListener('nls:langchange', render);
+
+  window.nlsCart = {
+    add(id) {
+      const it = find(id);
+      if (!it) return;
+      const row = cart.find((c) => c.id === id);
+      if (row) row.qty = Math.min(99, row.qty + 1); else cart.push({ id, qty: 1 });
+      save();
+      render();
+      fab.classList.remove('bump');
+      void fab.offsetWidth;
+      fab.classList.add('bump');
+      showToast(L('Ditambahkan: ', 'Added: ') + it.nama);
+    },
+    open,
+    count,
+  };
+
+  render();
+})();
+
+// ============================================================
+// POPUP ITEM BARU (video sample, tanpa harga) — data di ITEM_BARU_POPUP.
+// Kalau popup promo juga akan tampil, popup ini menunggu sampai promo ditutup.
+// ============================================================
+(function () {
+  const cfg = typeof ITEM_BARU_POPUP !== 'undefined' ? ITEM_BARU_POPUP : null;
+  const overlay = document.getElementById('newitem-overlay');
+  if (!cfg || !cfg.aktif || !overlay) return;
+  const item = [...ITEM_UTAMA, ...ADD_ON].find((i) => i.id === cfg.itemId);
+  if (!item) return;
+
+  const KEY = 'nls_newItemPopupShown';
+  const L = (id, en) => (window.currentLang === 'en' ? en : id);
+  const el = (id) => document.getElementById(id);
+  const media = el('newitem-media');
+  let shown = false;
+
+  function render() {
+    el('newitem-ribbon').innerHTML = ribbonSVG('left', 'NEW');
+    el('newitem-title').textContent = item.nama.toUpperCase();
+  }
+
+  function mountMedia() {
+    media.style.display = '';
+    media.innerHTML = '';
+    const k = item.karya && item.karya[0];
+    if (!k) { media.style.display = 'none'; return; }
+    const img = document.createElement('img');
+    img.alt = item.nama;
+    img.src = KARYA_PATH + k.file;
+    img.addEventListener('error', () => { media.style.display = 'none'; });
+    media.appendChild(img);
+    media.style.cursor = 'pointer';
+  }
+
+  function openPopup() {
+    if (shown) return;
+    shown = true;
+    try { sessionStorage.setItem(KEY, '1'); } catch (_) {}
+    render();
+    mountMedia();
+    overlay.classList.add('open');
+    document.body.classList.add('modal-locked');
+  }
+
+  function closePopup() {
+    overlay.classList.remove('open');
+    media.innerHTML = '';
+    if (!document.querySelector('.modal-overlay.open, .lightbox-overlay.open, .promo-popup-overlay.open')) {
+      document.body.classList.remove('modal-locked');
+    }
+  }
+
+  render();
+  document.addEventListener('nls:langchange', render);
+
+  el('newitem-close').addEventListener('click', closePopup);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closePopup(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closePopup();
+  });
+  media.addEventListener('click', () => {
+    closePopup();
+    document.querySelector('#item-utama')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => { if (typeof window.openItemSatuan === 'function') window.openItemSatuan(item.id); }, 450);
+  });
+
+  let seen = false;
+  try { seen = !!sessionStorage.getItem(KEY); } catch (_) {}
+  if (seen) return;
+
+  const promoWillShow = (() => {
+    try { if (sessionStorage.getItem('nls_promoPopupShown')) return false; } catch (_) {}
+    return PAKET_DATA.some((p) => promoAktif(p.promo) && p.promo.popup !== false);
+  })();
+
+  if (promoWillShow) {
+    document.addEventListener('nls:promo-popup-closed', (e) => {
+      if (e.detail && e.detail.fromCta) return;
+      setTimeout(openPopup, 350);
+    }, { once: true });
+  } else {
+    setTimeout(openPopup, 1400);
+  }
 })();
 </script>
 
